@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+.canvas{width:2560px;height:1440px}
+.band{position:absolute;left:0;right:0;top:508px;height:423px}
+.strip{position:absolute;inset:0;display:flex;gap:30px;align-items:center;justify-content:center}
+.strip img{height:250px;aspect-ratio:16/9;object-fit:cover;border:3px solid var(--color-fg);background:var(--color-plate)}
+.strip .gap{width:1546px;flex:none}
+.safe{position:absolute;left:507px;top:508px;width:1546px;height:423px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;background:var(--color-bg);border-inline:3px solid var(--color-fg)}
+.safe h1{font-size:150px;line-height:.9;letter-spacing:-.04em;font-weight:400}
+.safe h1 i{color:var(--color-accent)}
+.right{text-align:right}
+.right p{font:400 46px/1.25 var(--font-display);font-style:italic;color:var(--color-fg-muted)}
+.right .label{display:block;margin-top:22px;font-size:26px}
+.tv{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 79px,var(--color-border) 79px 80px);opacity:.35}
+.guide{display:none;position:absolute;left:507px;top:508px;width:1546px;height:423px;outline:4px dashed red;z-index:9}
+body.show-guides .guide{display:block}
+</style></head><body><div class="canvas" id="banner">
+<div class="tv"></div>
+<div class="band"><div class="strip"><img src="../../public/panels/panel-07.webp"><div class="gap"></div><img src="../../public/panels/panel-12.webp"></div></div>
+<div class="safe"><h1>Ink <i>&amp;</i><br>Time</h1><div class="right"><p>Hand-inked history,<br>cut so nobody clicks away.</p><span class="label">Hamza Qazi · 2D · 3D · Edit</span></div></div>
+<div class="guide"></div>
+</div></body></html>

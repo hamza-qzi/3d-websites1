@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "tokens": "node .claude/skills/design-system/scripts/generate-tokens.cjs --config design/tokens.json -o src/tokens.css",
     "build": "vite build",
     "preview": "vite preview"
   },

@@ -1,0 +1,12 @@
+@import url("../../src/tokens.css");
+@import url("https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=block");
+* { box-sizing: border-box; margin: 0; }
+body { background: #777; }
+.canvas { position: relative; overflow: hidden; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-display); }
+.canvas::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: .55; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.label { font: 500 20px/1.3 var(--font-label); letter-spacing: .08em; text-transform: uppercase; color: var(--color-accent); }
+.plate { background: var(--color-plate); padding: var(--plate-padding); border: 2px solid var(--color-fg); box-shadow: var(--plate-shadow) var(--color-shadow); }
+.plate img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.ink-line { fill: none; stroke: var(--color-accent); stroke-linecap: round; }
+.dark { background: var(--color-bg); color: var(--color-fg); }

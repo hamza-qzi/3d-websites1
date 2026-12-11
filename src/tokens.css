@@ -1,0 +1,91 @@
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-color-paper-50: #FFFAF0;
+  --primitive-color-paper-100: #F1EBDD;
+  --primitive-color-paper-200: #E8E0CD;
+  --primitive-color-paper-300: #DDD3BC;
+  --primitive-color-paper-400: #C9BEA6;
+  --primitive-color-ink-400: #8A8070;
+  --primitive-color-ink-500: #6B6256;
+  --primitive-color-ink-600: #4A433A;
+  --primitive-color-ink-900: #16130F;
+  --primitive-color-night-100: #EFE7D6;
+  --primitive-color-night-300: #B8AD98;
+  --primitive-color-night-600: #5A5146;
+  --primitive-color-night-700: #3A342C;
+  --primitive-color-night-800: #221E19;
+  --primitive-color-night-900: #14120F;
+  --primitive-color-vermilion-300: #E2826F;
+  --primitive-color-vermilion-700: #A82C1A;
+  --primitive-color-white: #FFFFFF;
+  --primitive-font-serif: "Libre Bodoni", "Bodoni 72", Didot, Georgia, serif;
+  --primitive-font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --primitive-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --primitive-space-1: 4px;
+  --primitive-space-2: 8px;
+  --primitive-space-3: 12px;
+  --primitive-space-4: 16px;
+  --primitive-space-6: 24px;
+  --primitive-space-8: 32px;
+  --primitive-space-12: 48px;
+  --primitive-space-16: 64px;
+}
+
+/* === SEMANTIC === */
+:root {
+  --color-bg: #F1EBDD;
+  --color-bg-sunken: #E8E0CD;
+  --color-bg-raised: #FFFAF0;
+  --color-fg: #16130F;
+  --color-fg-muted: #4A433A;
+  --color-fg-subtle: #6B6256;
+  --color-placeholder: #8A8070;
+  --color-border: #C9BEA6;
+  --color-border-strong: #16130F;
+  --color-accent: #A82C1A;
+  --color-on-accent: #F1EBDD;
+  --color-shadow: #DDD3BC;
+  --color-plate: #FFFFFF;
+  --color-scrim: rgb(20 18 15 / .82);
+  --font-display: "Libre Bodoni", "Bodoni 72", Didot, Georgia, serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-label: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --layout-wrap: 1240px;
+  --layout-gutter: clamp(20px, 4vw, 48px);
+  --layout-section: clamp(88px, 12vw, 168px);
+  --motion-ease-out: cubic-bezier(.2, .7, .2, 1);
+  --motion-fast: 180ms;
+  --motion-base: 350ms;
+}
+
+/* === COMPONENTS === */
+:root {
+  --button-height: 48px;
+  --button-height-sm: 40px;
+  --button-bg: #16130F;
+  --button-fg: #F1EBDD;
+  --button-bg-hover: #A82C1A;
+  --plate-padding: 10px;
+  --plate-shadow: 8px 8px 0;
+  --touch-min: 44px;
+}
+
+/* === DARK MODE === */
+.dark {
+  --color-bg: #14120F;
+  --color-bg-sunken: #14120F;
+  --color-bg-raised: #221E19;
+  --color-fg: #EFE7D6;
+  --color-fg-muted: #B8AD98;
+  --color-fg-subtle: #B8AD98;
+  --color-border: #3A342C;
+  --color-border-strong: #5A5146;
+  --color-accent: #E2826F;
+  --color-on-accent: #14120F;
+  --button-bg: #EFE7D6;
+  --button-fg: #14120F;
+  --button-bg-hover: #E2826F;
+}

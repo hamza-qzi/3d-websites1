@@ -12,6 +12,18 @@ npm run dev      # local dev server
 npm run build    # static site in dist/
 ```
 
+## Design tokens
+
+Colours, fonts, layout and motion live in `design/tokens.json` (primitive → semantic → component, plus a `.dark` theme used by the 3D and contact sections). After editing it, regenerate the CSS:
+
+```bash
+npm run tokens   # writes src/tokens.css
+```
+
+## Banners
+
+`assets/banners/ink-and-time/` holds the exported share images (1200×630) and the YouTube channel banner (2560×1440, text inside the 1546×423 safe area). Their HTML sources are in `design/banners/`, styled with the same tokens. `public/og.jpg` is the editorial share image.
+
 `dist/` is a static site and can be hosted anywhere (Cloud Run, Netlify, Vercel, GitHub Pages).
 
 Includes the [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) Claude Code skills (MIT) in `.claude/skills/`: `ui-ux-pro-max`, `design`, `design-system`, `ui-styling`, `brand`, `banner-design` and `slides`. They load automatically in Claude Code sessions on this repo. The `design` skill's logo/CIP image generators call external image APIs and only run if you provide your own API keys.
