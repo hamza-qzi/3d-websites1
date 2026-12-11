@@ -1,3 +1,17 @@
-# 3D Websites
+# Ink & Time — Hamza Qazi
 
-Includes the [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) Claude Code skill (MIT) in `.claude/skills/ui-ux-pro-max/`, so it loads in every Claude Code session on this repo.
+Portfolio site for hand-inked history animation: 2D ink, toon-shaded 3D, retention editing.
+
+- **Stack:** Vite + vanilla JS, Three.js (loaded only when the 3D section is near).
+- **Design:** editorial "illustrated history book" system — paper `#F1EBDD`, ink `#16130F`, vermilion `#A82C1A`; Libre Bodoni / Public Sans / IBM Plex Mono.
+- **Sections:** hero, selected episodes (storyboard viewer), 3D forge (procedural toon helmets with boiling outline), rate card, 6-day process, estimate builder (mailto brief), contact.
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # static site in dist/
+```
+
+`dist/` is a static site and can be hosted anywhere (Cloud Run, Netlify, Vercel, GitHub Pages).
+
+Includes the [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) Claude Code skill (MIT) in `.claude/skills/ui-ux-pro-max/`.

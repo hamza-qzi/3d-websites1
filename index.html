@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hamza Qazi — Hand-inked history animation</title>
+  <meta name="description" content="Hand-inked history animation, toon-shaded 3D and retention editing for YouTube history channels. Script to screen in six days." />
+  <meta property="og:title" content="Hamza Qazi — Ink &amp; Time" />
+  <meta property="og:description" content="Hand-inked history animation, toon-shaded 3D and retention editing for YouTube history channels." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F1EBDD" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Public+Sans:ital,wght@0,400..700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead" id="top">
+    <div class="wrap masthead__row">
+      <a class="mark" href="#top" aria-label="Hamza Qazi, back to top">
+        <span class="mark__name">Hamza Qazi</span>
+        <span class="mark__sub">Ink &amp; Time</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list" id="nav-list">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#forge">3D</a></li>
+          <li><a href="#rates">Rates</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#estimate">Estimate</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--ink btn--sm masthead__cta" href="#contact">Start a project</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-btn__label">Menu</span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#forge">3D forge</a></li>
+        <li><a href="#rates">Rates</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#estimate">Estimate</a></li>
+        <li><a href="#contact">Start a project</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="kicker">Animation for YouTube history channels</p>
+        <h1 id="hero-title" class="hero__title">
+          History, drawn by hand and cut so <em class="scribble">nobody<svg class="scribble__line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 60 6, 110 20, 160 12 S 260 6, 297 13" /></svg></em> clicks away.
+        </h1>
+        <p class="lede">I draw wars, voyages and the people in them as thin-limbed ink figures, then edit for retention: whip-pans between eras, impact frames on every hit, nothing standing still too long.</p>
+        <div class="hero__actions">
+          <a class="btn btn--ink" href="#estimate">Get an estimate</a>
+          <a class="link-arrow" href="#work">See the work <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="plate hero__plate">
+        <div class="plate__frame">
+          <img src="/panels/panel-06.webp" width="720" height="405" alt="A stick-figure Viking in a horned helmet raises an axe against a burst of gold light." fetchpriority="high" />
+        </div>
+        <figcaption><span class="plate__no">Pl. I</span> The Viking Helmet, from the <i>Helmets of War</i> series</figcaption>
+      </figure>
+    </section>
+
+    <section class="ledger wrap" aria-label="At a glance">
+      <dl class="ledger__grid">
+        <div><dt>Views on finished work</dt><dd>500K+</dd></div>
+        <div><dt>Script to screen</dt><dd>6 days</dd></div>
+        <div><dt>Styles</dt><dd>2D ink &amp; 3D</dd></div>
+        <div><dt>From, per finished minute</dt><dd>$30</dd></div>
+      </dl>
+    </section>
+
+    <!-- WORK -->
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <header class="section__head">
+        <p class="section__no">§ 1</p>
+        <h2 id="work-title">Selected episodes</h2>
+        <p class="section__intro">Frames from recent videos. Open any episode to step through its storyboard frame by frame, the way it plays in the edit.</p>
+      </header>
+
+      <ol class="episodes" id="episodes"></ol>
+    </section>
+
+    <!-- 3D FORGE -->
+    <section class="forge" id="forge" aria-labelledby="forge-title">
+      <div class="wrap forge__grid">
+        <div class="forge__text">
+          <p class="section__no section__no--light">§ 2</p>
+          <h2 id="forge-title">The 3D forge</h2>
+          <p>The same ink line, now with volume. Each helmet is a toon-shaded model with a hand-drawn outline that boils at twelve frames a second, so 3D shots cut cleanly against the 2D episodes.</p>
+          <div class="forge__picker" role="radiogroup" aria-label="Choose a helmet" id="helmet-picker"></div>
+          <dl class="specs" id="helmet-specs"></dl>
+          <p class="forge__hint">Drag the model to turn it.</p>
+        </div>
+        <div class="forge__stage">
+          <canvas id="forge-canvas" aria-label="Rotating 3D model of the selected helmet" role="img"></canvas>
+          <p class="forge__fallback" hidden>3D preview needs WebGL, which isn’t available in this browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RATES -->
+    <section class="section wrap" id="rates" aria-labelledby="rates-title">
+      <header class="section__head">
+        <p class="section__no">§ 3</p>
+        <h2 id="rates-title">Services &amp; rate card</h2>
+        <p class="section__intro">Priced per finished minute of video. Combine services on one project; the estimate below adds them up.</p>
+      </header>
+      <ol class="ratecard" id="ratecard"></ol>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section section--rule wrap" id="process" aria-labelledby="process-title">
+      <header class="section__head">
+        <p class="section__no">§ 4</p>
+        <h2 id="process-title">Six days, script to screen</h2>
+        <p class="section__intro">A fixed production cycle, so you always know where your video is.</p>
+      </header>
+      <div class="timeline" role="list">
+        <div class="timeline__ruler" aria-hidden="true">
+          <span>Day 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+        </div>
+        <article class="step" role="listitem" style="--from:1;--to:2">
+          <p class="step__when">Day 1</p>
+          <h3>Script</h3>
+          <p>I structure the story for retention before a single frame exists: the hook, the turns, where attention usually drops.</p>
+        </article>
+        <article class="step" role="listitem" style="--from:2;--to:3">
+          <p class="step__when">Day 2</p>
+          <h3>Storyboard</h3>
+          <p>Rough AI-assisted drafts lock the pacing and shot rhythm. You sign off before any inking starts.</p>
+        </article>
+        <article class="step" role="listitem" style="--from:3;--to:6">
+          <p class="step__when">Days 3–5</p>
+          <h3>Ink</h3>
+          <p>Every character hand-traced in Photoshop: sharp outlines, thin limbs, real expressions.</p>
+        </article>
+        <article class="step" role="listitem" style="--from:6;--to:7">
+          <p class="step__when">Day 6</p>
+          <h3>Edit</h3>
+          <p>Cut, sound design and polish in Premiere Pro. Delivered on day six.</p>
+        </article>
+      </div>
+      <p class="note">Need it in three? Rush delivery is available for +50%.</p>
+    </section>
+
+    <!-- ESTIMATE -->
+    <section class="section wrap" id="estimate" aria-labelledby="estimate-title">
+      <header class="section__head">
+        <p class="section__no">§ 5</p>
+        <h2 id="estimate-title">Estimate your project</h2>
+        <p class="section__intro">A starting figure, not a contract. The final quote follows a short conversation about your script.</p>
+      </header>
+
+      <form class="estimate" id="estimate-form" novalidate>
+        <div class="estimate__fields">
+          <fieldset>
+            <legend>What are we making?</legend>
+            <div class="checks" id="service-checks"></div>
+          </fieldset>
+
+          <div class="field">
+            <label for="minutes">Length of the finished video</label>
+            <div class="range">
+              <input type="range" id="minutes" name="minutes" min="1" max="20" step="1" value="3" aria-describedby="minutes-out" />
+              <output id="minutes-out" for="minutes">3 min</output>
+            </div>
+          </div>
+
+          <label class="check check--inline">
+            <input type="checkbox" id="rush" name="rush" />
+            <span>Rush delivery in 3 days <span class="muted">(+50%)</span></span>
+          </label>
+
+          <div class="field">
+            <label for="topic">Script or topic <span class="muted">(optional)</span></label>
+            <textarea id="topic" name="topic" rows="3" placeholder="e.g. The Battle of Agincourt, 1415"></textarea>
+          </div>
+          <div class="field">
+            <label for="channel">Your channel <span class="muted">(optional)</span></label>
+            <input type="text" id="channel" name="channel" autocomplete="url" placeholder="youtube.com/@yourchannel" />
+          </div>
+        </div>
+
+        <aside class="receipt" aria-labelledby="receipt-title">
+          <h3 id="receipt-title" class="receipt__title">Starting estimate</h3>
+          <ul class="receipt__lines" id="receipt-lines"></ul>
+          <p class="receipt__total"><span>Total</span><output id="total" aria-live="polite">$360</output></p>
+          <p class="receipt__error" id="estimate-error" role="alert" hidden>Pick at least one service to see an estimate.</p>
+          <div class="receipt__actions">
+            <a class="btn btn--ink" id="email-brief" href="#">Email this brief</a>
+            <button class="btn btn--line" type="button" id="copy-brief">Copy brief</button>
+          </div>
+          <p class="receipt__status" id="copy-status" aria-live="polite"></p>
+        </aside>
+      </form>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="kicker kicker--light">Taking projects now</p>
+        <h2 id="contact-title" class="contact__title">Got a script?<br />Let’s make it travel.</h2>
+        <div class="contact__row">
+          <a class="contact__email" href="mailto:hamza.qzi@gmail.com?subject=Video%20project">hamza.qzi@gmail.com</a>
+          <a class="link-arrow link-arrow--light" href="https://instagram.com/_kapptured_" rel="noopener" target="_blank">Instagram @_kapptured_ <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap colophon__row">
+      <p>© <span id="year">2026</span> Hamza Qazi</p>
+      <p class="colophon__note">Drawn in Photoshop, cut in Premiere. Set in Libre Bodoni &amp; Public Sans.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Storyboard viewer -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer__bar">
+      <p class="viewer__title" id="viewer-title"></p>
+      <p class="viewer__tc" id="viewer-tc" aria-live="polite"></p>
+      <button class="viewer__close" type="button" id="viewer-close" aria-label="Close storyboard">Close <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="viewer__stage">
+      <button class="viewer__nav viewer__nav--prev" type="button" id="viewer-prev" aria-label="Previous frame">←</button>
+      <img id="viewer-img" alt="" width="720" height="405" />
+      <button class="viewer__nav viewer__nav--next" type="button" id="viewer-next" aria-label="Next frame">→</button>
+    </div>
+    <ol class="viewer__strip" id="viewer-strip"></ol>
+    <p class="viewer__hint">Arrow keys or J / L to step, Esc to close.</p>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
