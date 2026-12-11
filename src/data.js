@@ -1,5 +1,5 @@
 // Content for the site. Panels are the original artwork frames.
-const p = (n) => `/panels/panel-${String(n).padStart(2, '0')}.webp`;
+const p = (n) => `${import.meta.env.BASE_URL}panels/panel-${String(n).padStart(2, '0')}.webp`;
 
 export const EPISODES = [
   {
