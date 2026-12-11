@@ -14,4 +14,4 @@ npm run build    # static site in dist/
 
 `dist/` is a static site and can be hosted anywhere (Cloud Run, Netlify, Vercel, GitHub Pages).
 
-Includes the [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) Claude Code skill (MIT) in `.claude/skills/ui-ux-pro-max/`.
+Includes the [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) Claude Code skills (MIT) in `.claude/skills/`: `ui-ux-pro-max`, `design`, `design-system`, `ui-styling`, `brand`, `banner-design` and `slides`. They load automatically in Claude Code sessions on this repo. The `design` skill's logo/CIP image generators call external image APIs and only run if you provide your own API keys.
