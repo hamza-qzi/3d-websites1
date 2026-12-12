@@ -1,9 +1,15 @@
 // Content for the site. Panels are the original artwork frames.
-const p = (n) => `${import.meta.env.BASE_URL}panels/panel-${String(n).padStart(2, '0')}.webp`;
+const pad = (n) => String(n).padStart(2, '0');
+const p = (n) => `${import.meta.env.BASE_URL}panels/panel-${pad(n)}.webp`;
+export const ink = (n) => `${import.meta.env.BASE_URL}panels/ink/panel-${pad(n)}.webp`;
+export const panel = p;
 
 export const EPISODES = [
   {
     title: 'Ferdinand Magellan',
+    eraKey: 'sail',
+    year: '1521',
+    order: 4,
     era: '1519–1522',
     desc: 'Four ships leave Seville; one comes home. The strait, the Pacific, and the fight at Mactan against Datu Lapu-Lapu.',
     frames: [12, 13, 14, 15, 16, 17],
@@ -18,6 +24,9 @@ export const EPISODES = [
   },
   {
     title: 'The Bascinet',
+    eraKey: 'ember',
+    year: '1415',
+    order: 2,
     era: 'c. 1415',
     desc: 'The helmet that went to Agincourt. A knight, a sunset, and the mud that decided the day.',
     frames: [0, 2, 3, 4],
@@ -30,6 +39,9 @@ export const EPISODES = [
   },
   {
     title: 'The Corinthian Helmet',
+    eraKey: 'bronze',
+    year: 'c. 450 BC',
+    order: 1,
     era: 'Ancient Greece',
     desc: 'Bronze, beaten from a single sheet. Hoplites, shields and the forge that made them.',
     frames: [7, 8, 9, 10, 11],
@@ -43,6 +55,9 @@ export const EPISODES = [
   },
   {
     title: 'Captain James Cook',
+    eraKey: 'sail',
+    year: '1770',
+    order: 5,
     era: '1768–1779',
     desc: 'The Endeavour under full sail, a red-sky landing, and the beaches of the Pacific.',
     frames: [20, 21, 22],
@@ -54,6 +69,9 @@ export const EPISODES = [
   },
   {
     title: 'Robert Falcon Scott',
+    eraKey: 'polar',
+    year: '1912',
+    order: 7,
     era: '1910–1913',
     desc: '“I am just going outside and may be some time.” The Terra Nova expedition, in one tent.',
     frames: [18],
@@ -61,6 +79,9 @@ export const EPISODES = [
   },
   {
     title: 'David Livingstone',
+    eraKey: 'savanna',
+    year: '1858',
+    order: 6,
     era: '1850s',
     desc: 'Up the Zambezi on the Ma Robert, and a meeting under the great baobab.',
     frames: [19],
@@ -68,6 +89,9 @@ export const EPISODES = [
   },
   {
     title: 'Helmets of War',
+    eraKey: 'ember',
+    year: 'Series',
+    order: 3,
     era: 'Series',
     desc: 'Short explainers, one helmet each: the Viking helm, the Great Helm, the Boar’s Tusk.',
     frames: [6, 5, 1],
@@ -77,7 +101,8 @@ export const EPISODES = [
       'A Mycenaean warrior in a boar’s tusk helmet on an unrolled scroll.',
     ],
   },
-].map((e) => ({ ...e, src: e.frames.map(p) }));
+].map((e) => ({ ...e, src: e.frames.map(p), ink: e.frames.map(ink) }))
+  .sort((a, b) => a.order - b.order);
 
 export const SERVICES = [
   { name: '2D ink animation', rate: 120, desc: 'Hand-traced characters with thin limbs and real personality.' },

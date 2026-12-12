@@ -1,0 +1,121 @@
+/* Era themes: body[data-era] swaps the semantic colours as you scroll through history.
+
+   Values come from design/tokens.json (primitive.color.era.*). */
+
+body[data-era="ember"] {
+  --color-bg: var(--primitive-color-era-ember-bg);
+  --color-bg-raised: var(--primitive-color-era-ember-bg-raised);
+  --color-fg: var(--primitive-color-era-ember-fg);
+  --color-fg-muted: var(--primitive-color-era-ember-fg-muted);
+  --color-fg-subtle: var(--primitive-color-era-ember-fg-subtle);
+  --color-border: var(--primitive-color-era-ember-border);
+  --color-border-strong: var(--primitive-color-era-ember-border-strong);
+  --color-accent: var(--primitive-color-era-ember-accent);
+  --color-on-accent: var(--primitive-color-era-ember-on-accent);
+  --color-shadow: var(--primitive-color-era-ember-shadow);
+  --color-plate: var(--primitive-color-paper-50);
+  --button-bg: var(--primitive-color-era-ember-fg);
+  --button-fg: var(--primitive-color-era-ember-bg);
+  --button-bg-hover: var(--primitive-color-era-ember-accent);
+}
+
+body[data-era="sail"] {
+  --color-bg: var(--primitive-color-era-sail-bg);
+  --color-bg-raised: var(--primitive-color-era-sail-bg-raised);
+  --color-fg: var(--primitive-color-era-sail-fg);
+  --color-fg-muted: var(--primitive-color-era-sail-fg-muted);
+  --color-fg-subtle: var(--primitive-color-era-sail-fg-subtle);
+  --color-border: var(--primitive-color-era-sail-border);
+  --color-border-strong: var(--primitive-color-era-sail-border-strong);
+  --color-accent: var(--primitive-color-era-sail-accent);
+  --color-on-accent: var(--primitive-color-era-sail-on-accent);
+  --color-shadow: var(--primitive-color-era-sail-shadow);
+  --color-plate: var(--primitive-color-paper-50);
+  --button-bg: var(--primitive-color-era-sail-fg);
+  --button-fg: var(--primitive-color-era-sail-bg);
+  --button-bg-hover: var(--primitive-color-era-sail-accent);
+}
+
+body[data-era="bronze"] {
+  --color-bg: var(--primitive-color-era-bronze-bg);
+  --color-bg-raised: var(--primitive-color-era-bronze-bg-raised);
+  --color-fg: var(--primitive-color-era-bronze-fg);
+  --color-fg-muted: var(--primitive-color-era-bronze-fg-muted);
+  --color-fg-subtle: var(--primitive-color-era-bronze-fg-subtle);
+  --color-border: var(--primitive-color-era-bronze-border);
+  --color-border-strong: var(--primitive-color-era-bronze-border-strong);
+  --color-accent: var(--primitive-color-era-bronze-accent);
+  --color-on-accent: var(--primitive-color-era-bronze-on-accent);
+  --color-shadow: var(--primitive-color-era-bronze-shadow);
+  --color-plate: var(--primitive-color-paper-50);
+  --button-bg: var(--primitive-color-era-bronze-fg);
+  --button-fg: var(--primitive-color-era-bronze-bg);
+  --button-bg-hover: var(--primitive-color-era-bronze-accent);
+}
+
+body[data-era="savanna"] {
+  --color-bg: var(--primitive-color-era-savanna-bg);
+  --color-bg-raised: var(--primitive-color-era-savanna-bg-raised);
+  --color-fg: var(--primitive-color-era-savanna-fg);
+  --color-fg-muted: var(--primitive-color-era-savanna-fg-muted);
+  --color-fg-subtle: var(--primitive-color-era-savanna-fg-subtle);
+  --color-border: var(--primitive-color-era-savanna-border);
+  --color-border-strong: var(--primitive-color-era-savanna-border-strong);
+  --color-accent: var(--primitive-color-era-savanna-accent);
+  --color-on-accent: var(--primitive-color-era-savanna-on-accent);
+  --color-shadow: var(--primitive-color-era-savanna-shadow);
+  --button-bg: var(--primitive-color-era-savanna-fg);
+  --button-fg: var(--primitive-color-era-savanna-bg);
+  --button-bg-hover: var(--primitive-color-era-savanna-accent);
+}
+
+body[data-era="polar"] {
+  --color-bg: var(--primitive-color-era-polar-bg);
+  --color-bg-raised: var(--primitive-color-era-polar-bg-raised);
+  --color-fg: var(--primitive-color-era-polar-fg);
+  --color-fg-muted: var(--primitive-color-era-polar-fg-muted);
+  --color-fg-subtle: var(--primitive-color-era-polar-fg-subtle);
+  --color-border: var(--primitive-color-era-polar-border);
+  --color-border-strong: var(--primitive-color-era-polar-border-strong);
+  --color-accent: var(--primitive-color-era-polar-accent);
+  --color-on-accent: var(--primitive-color-era-polar-on-accent);
+  --color-shadow: var(--primitive-color-era-polar-shadow);
+  --button-bg: var(--primitive-color-era-polar-fg);
+  --button-fg: var(--primitive-color-era-polar-bg);
+  --button-bg-hover: var(--primitive-color-era-polar-accent);
+}
+
+body[data-era="edit"] {
+  --color-bg: var(--primitive-color-era-edit-bg);
+  --color-bg-raised: var(--primitive-color-era-edit-bg-raised);
+  --color-fg: var(--primitive-color-era-edit-fg);
+  --color-fg-muted: var(--primitive-color-era-edit-fg-muted);
+  --color-fg-subtle: var(--primitive-color-era-edit-fg-subtle);
+  --color-border: var(--primitive-color-era-edit-border);
+  --color-border-strong: var(--primitive-color-era-edit-border-strong);
+  --color-accent: var(--primitive-color-era-edit-accent);
+  --color-on-accent: var(--primitive-color-era-edit-on-accent);
+  --color-shadow: var(--primitive-color-era-edit-shadow);
+  --color-plate: var(--primitive-color-paper-50);
+  --color-rec: var(--primitive-color-era-edit-rec);
+  --color-teal: var(--primitive-color-era-edit-teal);
+  --button-bg: var(--primitive-color-era-edit-fg);
+  --button-fg: var(--primitive-color-era-edit-bg);
+  --button-bg-hover: var(--primitive-color-era-edit-accent);
+}
+
+body[data-era="night"] {
+  --color-bg: var(--primitive-color-night-900);
+  --color-bg-raised: var(--primitive-color-night-800);
+  --color-fg: var(--primitive-color-night-100);
+  --color-fg-muted: var(--primitive-color-night-300);
+  --color-fg-subtle: var(--primitive-color-night-300);
+  --color-border: var(--primitive-color-night-700);
+  --color-border-strong: var(--primitive-color-night-600);
+  --color-accent: var(--primitive-color-vermilion-300);
+  --color-on-accent: var(--primitive-color-night-900);
+  --color-shadow: rgb(0 0 0 / .4);
+  --button-bg: var(--primitive-color-night-100);
+  --button-fg: var(--primitive-color-night-900);
+  --button-bg-hover: var(--primitive-color-vermilion-300);
+}

@@ -17,23 +17,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Public+Sans:ital,wght@0,400..700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/tokens.css" />
+  <link rel="stylesheet" href="/src/eras.css" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
-<body>
+<body data-era="ember">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="masthead" id="top">
     <div class="wrap masthead__row">
       <a class="mark" href="#top" aria-label="Hamza Qazi, back to top">
         <span class="mark__name">Hamza Qazi</span>
-        <span class="mark__sub">Ink &amp; Time</span>
+        <span class="mark__sub">Ink &amp; Time · <span class="year" id="year-chip" aria-live="off">1415 AD</span></span>
       </a>
       <nav class="nav" aria-label="Primary">
         <ul class="nav__list" id="nav-list">
-          <li><a href="#work">Work</a></li>
+          <li><a href="#eras">Eras</a></li>
+          <li><a href="#edit">Edit bay</a></li>
           <li><a href="#forge">3D</a></li>
           <li><a href="#rates">Rates</a></li>
-          <li><a href="#process">Process</a></li>
           <li><a href="#estimate">Estimate</a></li>
         </ul>
       </nav>
@@ -44,7 +45,9 @@
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
       <ul>
-        <li><a href="#work">Work</a></li>
+        <li><a href="#eras">Through the eras</a></li>
+        <li><a href="#edit">Edit bay</a></li>
+        <li><a href="#inside">Inside a frame</a></li>
         <li><a href="#forge">3D forge</a></li>
         <li><a href="#rates">Rates</a></li>
         <li><a href="#process">Process</a></li>
@@ -55,57 +58,133 @@
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero__text">
-        <p class="kicker">Animation for YouTube history channels</p>
-        <h1 id="hero-title" class="hero__title">
-          History, drawn by hand and cut so <em class="scribble">nobody<svg class="scribble__line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 60 6, 110 20, 160 12 S 260 6, 297 13" /></svg></em> clicks away.
-        </h1>
-        <p class="lede">I draw wars, voyages and the people in them as thin-limbed ink figures, then edit for retention: whip-pans between eras, impact frames on every hit, nothing standing still too long.</p>
-        <div class="hero__actions">
-          <a class="btn btn--ink" href="#estimate">Get an estimate</a>
-          <a class="link-arrow" href="#work">See the work <span aria-hidden="true">→</span></a>
+    <!-- HERO: ink to colour -->
+    <section class="hero" id="hero" data-era="ember" data-year="1415 AD" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="kicker">Hand-inked history animation</p>
+          <h1 id="hero-title" class="hero__title">
+            History, drawn by hand and cut so <em class="scribble">nobody<svg class="scribble__line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 60 6, 110 20, 160 12 S 260 6, 297 13" /></svg></em> clicks away.
+          </h1>
+          <div class="audience" role="tablist" aria-label="Who is this for?">
+            <button class="audience__tab" role="tab" id="tab-brand" aria-selected="true" aria-controls="aud-brand">For channels &amp; brands</button>
+            <button class="audience__tab" role="tab" id="tab-studio" aria-selected="false" aria-controls="aud-studio" tabindex="-1">For designers &amp; studios</button>
+          </div>
+          <div class="audience__panel" role="tabpanel" id="aud-brand" aria-labelledby="tab-brand">
+            <p class="lede">History videos and explainers with a hand-drawn look your audience hasn’t seen a hundred times. Script to screen in six days, from $120 per finished minute.</p>
+            <div class="hero__actions">
+              <a class="btn btn--ink" href="#estimate">Price my video</a>
+              <a class="link-arrow" href="#eras">Watch the eras <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="audience__panel" role="tabpanel" id="aud-studio" aria-labelledby="tab-studio" hidden>
+            <p class="lede">Bring me in for the ink: hand-traced characters, toon-shaded 3D shots and a retention-first edit that slot into your pipeline.</p>
+            <div class="hero__actions">
+              <a class="btn btn--ink" href="#edit">Open the edit bay</a>
+              <a class="link-arrow" href="#inside">See the ink pass <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </div>
+
+        <figure class="lens" id="lens">
+          <div class="lens__frame">
+            <img class="lens__ink" src="/panels/ink/panel-00.webp" width="720" height="405" alt="" fetchpriority="high" />
+            <img class="lens__color" src="/panels/panel-00.webp" width="720" height="405" alt="A crowned knight in a bascinet walks across a battlefield at sunset, sword in hand." />
+            <span class="lens__ring" aria-hidden="true"></span>
+          </div>
+          <figcaption><span class="plate__no">Pl. I</span> <span class="lens__hint">Move across the frame to colour it in</span></figcaption>
+        </figure>
       </div>
-      <figure class="plate hero__plate">
-        <div class="plate__frame">
-          <img src="/panels/panel-06.webp" width="720" height="405" alt="A stick-figure Viking in a horned helmet raises an axe against a burst of gold light." fetchpriority="high" />
-        </div>
-        <figcaption><span class="plate__no">Pl. I</span> The Viking Helmet, from the <i>Helmets of War</i> series</figcaption>
-      </figure>
+      <p class="hero__scroll" aria-hidden="true">Scroll to flood the colour <span>↓</span></p>
     </section>
 
-    <section class="ledger wrap" aria-label="At a glance">
+    <section class="ledger wrap" data-era="ember" data-year="1415 AD" aria-label="At a glance">
       <dl class="ledger__grid">
-        <div><dt>Views on finished work</dt><dd>500K+</dd></div>
-        <div><dt>Script to screen</dt><dd>6 days</dd></div>
+        <div><dt>Views on finished work</dt><dd><span data-count="500">500</span>K+</dd></div>
+        <div><dt>Script to screen</dt><dd><span data-count="6">6</span> days</dd></div>
         <div><dt>Styles</dt><dd>2D ink &amp; 3D</dd></div>
-        <div><dt>From, per finished minute</dt><dd>$30</dd></div>
+        <div><dt>From, per finished minute</dt><dd>$<span data-count="30">30</span></dd></div>
       </dl>
     </section>
 
-    <!-- WORK -->
-    <section class="section wrap" id="work" aria-labelledby="work-title">
-      <header class="section__head">
-        <p class="section__no">§ 1</p>
-        <h2 id="work-title">Selected episodes</h2>
-        <p class="section__intro">Frames from recent videos. Open any episode to step through its storyboard frame by frame, the way it plays in the edit.</p>
-      </header>
+    <!-- ERAS: horizontal timeline -->
+    <section class="eras" id="eras" aria-labelledby="eras-title">
+      <div class="eras__pin">
+        <div class="eras__track" id="eras-track">
+          <article class="era era--intro" data-era="bronze" data-year="c. 450 BC">
+            <p class="section__no">§ 1</p>
+            <h2 id="eras-title" class="era__intro-title">Through the eras</h2>
+            <p class="section__intro">Six episodes, 2,400 years. Keep scrolling and the page changes colour with the century.</p>
+            <p class="era__cue" aria-hidden="true">Scroll <span>→</span></p>
+          </article>
+        </div>
+        <div class="eras__ruler" aria-hidden="true"><span class="eras__progress"></span></div>
+      </div>
+    </section>
 
-      <ol class="episodes" id="episodes"></ol>
+    <!-- EDIT BAY -->
+    <section class="section bay" id="edit" data-era="edit" data-year="00:00:00:00" aria-labelledby="edit-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__no">§ 2</p>
+          <h2 id="edit-title" class="wipe">The edit bay</h2>
+          <p class="section__intro">Whip-pans between eras, impact frames on every cut. Drag the playhead, or use J, K and L like in Premiere.</p>
+        </header>
+        <div class="bay__ui" id="bay" tabindex="0" aria-label="Edit bay. Press K to play or pause, L to play forward faster, J to play backward.">
+          <div class="bay__monitor">
+            <img id="bay-img" src="/panels/panel-07.webp" width="720" height="405" alt="" />
+            <span class="bay__flash" aria-hidden="true"></span>
+            <span class="bay__rec" aria-hidden="true"><i></i> Program</span>
+            <span class="bay__tc" id="bay-tc" aria-live="off">00:00:00:00</span>
+            <span class="bay__clip" id="bay-clip"></span>
+          </div>
+          <div class="bay__controls">
+            <button type="button" class="bay__btn" data-key="j" aria-label="Play backward (J)">◀◀ <kbd>J</kbd></button>
+            <button type="button" class="bay__btn bay__btn--play" data-key="k" aria-label="Play or pause (K)" id="bay-play">▶ <kbd>K</kbd></button>
+            <button type="button" class="bay__btn" data-key="l" aria-label="Play forward (L)">▶▶ <kbd>L</kbd></button>
+            <span class="bay__speed" id="bay-speed" aria-live="polite">Paused</span>
+          </div>
+          <div class="bay__timeline">
+            <div class="bay__labels" aria-hidden="true"><span>V1</span><span>A1</span></div>
+            <div class="bay__tracks" id="bay-tracks" role="slider" tabindex="0" aria-label="Playhead" aria-valuemin="0" aria-valuenow="0">
+              <div class="bay__v1" id="bay-v1"></div>
+              <svg class="bay__a1" id="bay-a1" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <span class="bay__head" id="bay-head"><i></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSIDE A FRAME: ink vs colour -->
+    <section class="section wrap" id="inside" data-era="paper" data-year="Ink pass" aria-labelledby="inside-title">
+      <header class="section__head">
+        <p class="section__no">§ 3</p>
+        <h2 id="inside-title" class="wipe">Inside a frame</h2>
+        <p class="section__intro">Every frame starts as hand-traced line. Drag across to see the ink pass become the finished colour.</p>
+      </header>
+      <div class="compare-wrap">
+        <div class="compare" id="compare" style="--pos:50%">
+          <img class="compare__ink" id="compare-ink" src="/panels/ink/panel-06.webp" width="720" height="405" alt="" />
+          <img class="compare__color" id="compare-color" src="/panels/panel-06.webp" width="720" height="405" alt="" />
+          <span class="compare__line" aria-hidden="true"><i>⟷</i></span>
+          <span class="compare__tag compare__tag--l" aria-hidden="true">Ink pass</span>
+          <span class="compare__tag compare__tag--r" aria-hidden="true">Colour pass</span>
+          <input class="compare__range" id="compare-range" type="range" min="0" max="100" value="50" aria-label="Reveal the colour pass" />
+        </div>
+        <div class="compare__picker" role="radiogroup" aria-label="Choose a frame" id="compare-picker"></div>
+      </div>
     </section>
 
     <!-- 3D FORGE -->
-    <section class="forge dark" id="forge" aria-labelledby="forge-title">
+    <section class="forge" id="forge" data-era="bronze" data-year="3D · 12 fps line" aria-labelledby="forge-title">
       <div class="wrap forge__grid">
         <div class="forge__text">
-          <p class="section__no">§ 2</p>
-          <h2 id="forge-title">The 3D forge</h2>
-          <p>The same ink line, now with volume. Each helmet is a toon-shaded model with a hand-drawn outline that boils at twelve frames a second, so 3D shots cut cleanly against the 2D episodes.</p>
+          <p class="section__no">§ 4</p>
+          <h2 id="forge-title" class="wipe">The 3D forge</h2>
+          <p>The same ink line, now with volume. Each helmet is a toon-shaded model with a hand-drawn outline that boils at twelve frames a second, so 3D shots cut cleanly against the 2D episodes. Scroll and it turns; drag and it’s yours.</p>
           <div class="forge__picker" role="radiogroup" aria-label="Choose a helmet" id="helmet-picker"></div>
           <dl class="specs" id="helmet-specs"></dl>
-          <p class="forge__hint">Drag the model to turn it.</p>
         </div>
         <div class="forge__stage">
           <canvas id="forge-canvas" aria-label="Rotating 3D model of the selected helmet" role="img"></canvas>
@@ -115,20 +194,20 @@
     </section>
 
     <!-- RATES -->
-    <section class="section wrap" id="rates" aria-labelledby="rates-title">
+    <section class="section wrap" id="rates" data-era="paper" data-year="Rate card" aria-labelledby="rates-title">
       <header class="section__head">
-        <p class="section__no">§ 3</p>
-        <h2 id="rates-title">Services &amp; rate card</h2>
+        <p class="section__no">§ 5</p>
+        <h2 id="rates-title" class="wipe">Services &amp; rate card</h2>
         <p class="section__intro">Priced per finished minute of video. Combine services on one project; the estimate below adds them up.</p>
       </header>
       <ol class="ratecard" id="ratecard"></ol>
     </section>
 
     <!-- PROCESS -->
-    <section class="section section--rule wrap" id="process" aria-labelledby="process-title">
+    <section class="section wrap" id="process" data-era="paper" data-year="Day 1 → 6" aria-labelledby="process-title">
       <header class="section__head">
-        <p class="section__no">§ 4</p>
-        <h2 id="process-title">Six days, script to screen</h2>
+        <p class="section__no">§ 6</p>
+        <h2 id="process-title" class="wipe">Six days, script to screen</h2>
         <p class="section__intro">A fixed production cycle, so you always know where your video is.</p>
       </header>
       <div class="timeline" role="list">
@@ -160,10 +239,10 @@
     </section>
 
     <!-- ESTIMATE -->
-    <section class="section wrap" id="estimate" aria-labelledby="estimate-title">
+    <section class="section wrap" id="estimate" data-era="paper" data-year="Your video" aria-labelledby="estimate-title">
       <header class="section__head">
-        <p class="section__no">§ 5</p>
-        <h2 id="estimate-title">Estimate your project</h2>
+        <p class="section__no">§ 7</p>
+        <h2 id="estimate-title" class="wipe">Estimate your project</h2>
         <p class="section__intro">A starting figure, not a contract. The final quote follows a short conversation about your script.</p>
       </header>
 
@@ -212,7 +291,7 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="contact dark" id="contact" aria-labelledby="contact-title">
+    <section class="contact" id="contact" data-era="night" data-year="Now" aria-labelledby="contact-title">
       <div class="wrap">
         <p class="kicker">Taking projects now</p>
         <h2 id="contact-title" class="contact__title">Got a script?<br />Let’s make it travel.</h2>
@@ -224,7 +303,7 @@
     </section>
   </main>
 
-  <footer class="colophon dark">
+  <footer class="colophon" data-era="night">
     <div class="wrap colophon__row">
       <p>© <span id="year">2026</span> Hamza Qazi</p>
       <p class="colophon__note">Drawn in Photoshop, cut in Premiere. Set in Libre Bodoni &amp; Public Sans.</p>

@@ -224,6 +224,7 @@ export function createForge(canvas, { reduceMotion = false, initial = 'bascinet'
   }
 
   // drag to rotate
+  let spin = 0;
   let rotY = -0.5, rotX = 0.08, velY = reduceMotion ? 0 : 0.0035;
   let dragging = false, lastX = 0, lastY = 0, idleSince = 0;
   canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
@@ -259,7 +260,7 @@ export function createForge(canvas, { reduceMotion = false, initial = 'bascinet'
     if (pop < 1) pop = Math.min(1, pop + 0.06);
     const s = 0.85 + 0.15 * (1 - Math.pow(1 - pop, 3));
     pivot.scale.setScalar(s);
-    pivot.rotation.set(rotX, rotY, 0);
+    pivot.rotation.set(rotX, rotY + spin, 0);
     renderer.render(scene, camera);
     const animating = !reduceMotion || pop < 1 || dragging;
     if (animating && visible && !document.hidden) requestRender();
@@ -268,5 +269,5 @@ export function createForge(canvas, { reduceMotion = false, initial = 'bascinet'
 
   setHelmet(initial);
   resize();
-  return { setHelmet };
+  return { setHelmet, setSpin(v) { spin = v; requestRender(); } };
 }

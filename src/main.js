@@ -1,11 +1,21 @@
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EPISODES, SERVICES, HELMETS } from './data.js';
+import { initHero } from './hero.js';
+import { buildTimeline, initEraSwitch, initHorizontal } from './eras.js';
+import { initEditBay } from './editbay.js';
+import { initCompare } from './compare.js';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const $ = (s, el = document) => el.querySelector(s);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EMAIL = 'hamza.qzi@gmail.com';
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+const ctx = { gsap, ScrollTrigger, reduceMotion };
+const TIMELINE = EPISODES.filter((e) => e.year !== 'Series');
 
 $('#year').textContent = new Date().getFullYear();
+if (reduceMotion) document.documentElement.classList.add('reduce-motion');
 
 /* ───── Mobile menu ───── */
 const menuBtn = $('.menu-btn');
@@ -19,52 +29,27 @@ menuBtn.addEventListener('click', () => setMenu(menu.hidden));
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
 
-/* ───── Episodes ───── */
-const list = $('#episodes');
-EPISODES.forEach((ep, i) => {
-  const li = document.createElement('li');
-  li.className = 'episode reveal';
-  li.innerHTML = `
-    <button class="episode__btn" type="button" aria-haspopup="dialog">
-      <figure class="plate">
-        <div class="plate__frame"><img src="${ep.src[0]}" width="720" height="405" loading="lazy" decoding="async" alt="${ep.alts[0]}"></div>
-      </figure>
-      <div class="episode__meta">
-        <h3 class="episode__title"><span class="plate__no">Pl. ${ROMAN[i + 1]}</span>${ep.title}</h3>
-        <span class="episode__era">${ep.era}</span>
-      </div>
-      <p class="episode__desc">${ep.desc}</p>
-      <span class="episode__open">${ep.src.length > 1 ? `View storyboard · ${ep.src.length} frames` : 'View frame'}</span>
-    </button>`;
-  li.querySelector('button').addEventListener('click', () => openViewer(i));
-  list.append(li);
-});
-
 /* ───── Storyboard viewer ───── */
 const viewer = $('#viewer');
 const vImg = $('#viewer-img');
 const vStrip = $('#viewer-strip');
-let cur = { ep: 0, frame: 0 };
-
+let cur = { ep: null, frame: 0 };
+const pad = (n) => String(n).padStart(2, '0');
 function timecode(frame) {
-  // pretend each board holds ~2s at 24fps, like the edit
   const f = frame * 48;
-  const s = Math.floor(f / 24), ff = f % 24;
-  const pad = (n) => String(n).padStart(2, '0');
-  return `00:00:${pad(s)}:${pad(ff)}`;
+  return `00:00:${pad(Math.floor(f / 24))}:${pad(f % 24)}`;
 }
 function showFrame(n) {
-  const ep = EPISODES[cur.ep];
+  const ep = cur.ep;
   cur.frame = (n + ep.src.length) % ep.src.length;
   vImg.src = ep.src[cur.frame];
   vImg.alt = ep.alts[cur.frame];
   $('#viewer-tc').textContent = `${timecode(cur.frame)} · ${cur.frame + 1}/${ep.src.length}`;
   vStrip.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', String(i === cur.frame)));
 }
-function openViewer(epIndex) {
-  cur = { ep: epIndex, frame: 0 };
-  const ep = EPISODES[epIndex];
-  $('#viewer-title').textContent = `${ep.title} — ${ep.era}`;
+function openViewer(ep) {
+  cur = { ep, frame: 0 };
+  $('#viewer-title').textContent = `${ep.title} — ${ep.year}`;
   vStrip.innerHTML = '';
   ep.src.forEach((src, i) => {
     const li = document.createElement('li');
@@ -84,16 +69,23 @@ $('#viewer-next').addEventListener('click', () => showFrame(cur.frame + 1));
 $('#viewer-close').addEventListener('click', () => viewer.close());
 viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
 viewer.addEventListener('keydown', (e) => {
-  if (e.target.closest('input, textarea')) return;
   if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'l') { e.preventDefault(); showFrame(cur.frame + 1); }
   if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'j') { e.preventDefault(); showFrame(cur.frame - 1); }
 });
+
+/* ───── Sections ───── */
+buildTimeline(TIMELINE, openViewer);
+initHero(ctx);
+initHorizontal(ctx);
+initEditBay({ episodes: TIMELINE, reduceMotion });
+initCompare(ctx);
+initEraSwitch();
 
 /* ───── Rate card ───── */
 const money = (n) => '$' + n.toLocaleString('en-US');
 $('#ratecard').innerHTML = SERVICES.map((s, i) => `
   <li class="rate reveal">
-    <span class="rate__no">${String(i + 1).padStart(2, '0')}</span>
+    <span class="rate__no">${pad(i + 1)}</span>
     <h3 class="rate__name">${s.name}</h3>
     <span class="rate__price">${money(s.rate)}<small>/ min</small></span>
     <p class="rate__desc">${s.desc}</p>
@@ -107,20 +99,16 @@ $('#service-checks').innerHTML = SERVICES.map((s, i) => `
     <span class="check__label">${s.name}</span>
     <span class="check__rate">${money(s.rate)}/min</span>
   </label>`).join('');
-
 const minutes = $('#minutes');
-const minutesOut = $('#minutes-out');
 const emailBtn = $('#email-brief');
 const copyBtn = $('#copy-brief');
-
 function estimate() {
   const picked = [...form.querySelectorAll('input[name="service"]:checked')].map((c) => SERVICES[+c.value]);
   const mins = Math.max(1, Math.min(20, +minutes.value || 3));
   const rush = $('#rush').checked;
   const lines = picked.map((s) => ({ label: `${s.name} × ${mins} min`, amount: s.rate * mins }));
   const sub = lines.reduce((a, l) => a + l.amount, 0);
-  const total = Math.round(sub * (rush ? 1.5 : 1));
-  return { picked, mins, rush, lines, sub, total };
+  return { picked, mins, rush, lines, sub, total: Math.round(sub * (rush ? 1.5 : 1)) };
 }
 function brief(est) {
   return [
@@ -133,14 +121,22 @@ function brief(est) {
     `My channel: ${$('#channel').value.trim()}`,
   ].join('\n');
 }
+let shown = 360;
 function render() {
   const est = estimate();
-  minutesOut.textContent = `${est.mins} min`;
+  $('#minutes-out').textContent = `${est.mins} min`;
   minutes.setAttribute('aria-valuetext', `${est.mins} minutes`);
   const rows = est.lines.map((l) => `<li><span>${l.label}</span><span>${money(l.amount)}</span></li>`);
   if (est.rush && est.lines.length) rows.push(`<li><span>Rush delivery (+50%)</span><span>${money(est.total - est.sub)}</span></li>`);
   $('#receipt-lines').innerHTML = rows.join('');
-  $('#total').textContent = money(est.total);
+  // the total rolls to its new value like a till
+  const out = $('#total');
+  if (reduceMotion) out.textContent = money(est.total);
+  else {
+    const o = { v: shown };
+    gsap.to(o, { v: est.total, duration: 0.45, ease: 'power2.out', onUpdate: () => { out.textContent = money(Math.round(o.v)); } });
+  }
+  shown = est.total;
   const empty = est.picked.length === 0;
   $('#estimate-error').hidden = !empty;
   emailBtn.setAttribute('aria-disabled', String(empty));
@@ -156,33 +152,40 @@ copyBtn.addEventListener('click', async () => {
     await navigator.clipboard.writeText(brief(estimate()));
     status.textContent = 'Brief copied. Paste it into an email or DM.';
   } catch {
-    status.textContent = `Couldn’t copy automatically. Use “Email this brief” instead.`;
+    status.textContent = 'Couldn’t copy automatically. Use “Email this brief” instead.';
   }
 });
 render();
 
-/* ───── Reveal on scroll ───── */
-if (!reduceMotion && 'IntersectionObserver' in window) {
+/* ───── Reveals, ink wipes and counters ───── */
+const revealables = document.querySelectorAll('.reveal, .wipe');
+if (!reduceMotion) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  }, { rootMargin: '0px 0px -10% 0px' });
+  revealables.forEach((el) => io.observe(el));
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const end = +el.dataset.count;
+    const o = { v: 0 };
+    el.textContent = '0';
+    gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', snap: { v: 1 }, onUpdate: () => { el.textContent = o.v; },
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+  });
 } else {
-  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+  revealables.forEach((el) => el.classList.add('is-in'));
 }
 
 /* ───── Current section in nav ───── */
 const navLinks = [...document.querySelectorAll('.nav__list a')];
-const sections = navLinks.map((a) => $(a.getAttribute('href')));
 const navIO = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
     if (!en.isIntersecting) return;
     navLinks.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id)));
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
-sections.forEach((s) => s && navIO.observe(s));
+navLinks.forEach((a) => { const s = $(a.getAttribute('href')); if (s) navIO.observe(s); });
 
-/* ───── 3D forge: load three.js only when the section approaches ───── */
+/* ───── 3D forge: three.js loads only when the section approaches ───── */
 const picker = $('#helmet-picker');
 const specs = $('#helmet-specs');
 let forge = null;
@@ -210,11 +213,21 @@ const forgeIO = new IntersectionObserver(async (entries) => {
   forgeIO.disconnect();
   try {
     const { createForge } = await import('./forge.js');
-    const current = HELMETS.find((_, i) => picker.children[i].getAttribute('aria-checked') === 'true');
-    forge = createForge($('#forge-canvas'), { reduceMotion, initial: current.key });
+    const idx = [...picker.children].findIndex((b) => b.getAttribute('aria-checked') === 'true');
+    forge = createForge($('#forge-canvas'), { reduceMotion, initial: HELMETS[idx].key });
+    if (!reduceMotion) {
+      ScrollTrigger.create({
+        trigger: '#forge', start: 'top bottom', end: 'bottom top',
+        onUpdate: (self) => forge.setSpin((self.progress - 0.5) * Math.PI * 1.6),
+      });
+    }
   } catch (err) {
     console.warn(err);
     $('.forge__fallback').hidden = false;
   }
 }, { rootMargin: '400px 0px' });
 forgeIO.observe($('#forge'));
+
+// images and fonts change layout heights; let pinned sections re-measure
+window.addEventListener('load', () => ScrollTrigger.refresh());
+document.fonts?.ready.then(() => ScrollTrigger.refresh());
